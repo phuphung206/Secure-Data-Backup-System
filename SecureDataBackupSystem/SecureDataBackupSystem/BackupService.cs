@@ -82,8 +82,8 @@ namespace SecureDataBackupSystem
                 throw new Exception("Nguồn và đích trùng nhau!");
             }
 
-            // Tự động dùng khóa DPAPI hiện có hoặc tạo mới nếu tài khoản Windows này chưa có khóa.
-            KeyProtectionService.UseOrCreateKey(key => true);
+            // Tác vụ theo lịch chỉ dùng khóa DPAPI đã có của tài khoản Windows hiện tại.
+            KeyProtectionService.UseExistingKey(key => true);
 
             BackupPipeline.Run(
                 sourcePath,
